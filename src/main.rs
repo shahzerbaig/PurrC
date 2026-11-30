@@ -2,6 +2,7 @@ use std::error::Error;
 
 mod file;
 mod lexer;
+mod process;
 mod repl;
 mod token;
 mod util;
