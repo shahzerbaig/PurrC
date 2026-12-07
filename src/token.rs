@@ -5,7 +5,7 @@ pub enum TokenKind {
     Class,
     Const,
     Variable,
-    Number,
+    Integer,
     Let,
     Function,
     True,
@@ -13,7 +13,7 @@ pub enum TokenKind {
     If,
     Else,
     Return,
-    Ident,
+    Identifier,
 
     // Operators
     Assign,
@@ -26,15 +26,18 @@ pub enum TokenKind {
     Comma,
     Semicolon,
     Colon,
-
+    Equal,
+    NotEqual,
     // Special tokens
     Illegal,
     EOF,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Token {
     pub kind: TokenKind,
     pub literal: String,
+    pub position: usize,
 }
 
 impl Token {
@@ -42,6 +45,7 @@ impl Token {
         Self {
             kind,
             literal: literal.into(),
+            position: 0,
         }
     }
 }
@@ -53,7 +57,7 @@ impl fmt::Display for TokenKind {
             TokenKind::Class => "Class",
             TokenKind::Const => "Const",
             TokenKind::Variable => "Variable",
-            TokenKind::Number => "Number",
+            TokenKind::Integer => "Integer",
             TokenKind::Let => "Let",
             TokenKind::Function => "Function",
             TokenKind::True => "True",
@@ -61,7 +65,7 @@ impl fmt::Display for TokenKind {
             TokenKind::If => "If",
             TokenKind::Else => "Else",
             TokenKind::Return => "Return",
-            TokenKind::Ident => "Ident",
+            TokenKind::Identifier => "Identifier",
 
             //Operators
             TokenKind::Assign => "Assign",
@@ -69,6 +73,8 @@ impl fmt::Display for TokenKind {
             TokenKind::Minus => "Minus",
             TokenKind::Bang => "Bang",
             TokenKind::Slash => "Slash",
+            &TokenKind::Equal => "Equal",
+            TokenKind::NotEqual => "NotEqual",
 
             //Delimeters
             TokenKind::Comma => "Comma",
@@ -84,17 +90,17 @@ impl fmt::Display for TokenKind {
 }
 // The lookup_ident() function distinguishes reserved keywords from normal identifiers. For example, let becomes TokenKind::Let, while age becomes TokenKind::Ident
 
-pub fn lookup_ident(ident: &str) -> TokenKind {
-    match ident {
+pub fn lookup_ident(identifier: &str) -> TokenKind {
+    match identifier {
         // ── Structure ──────────────────────────────
         "clowder" => TokenKind::Class, // a group of cats = a class
         // "colony" => TokenKind::Module, // feral cat colony = module/namespace
         // "litter" => TokenKind::Block,  // a litter = block/scope
 
         // ── Values & Bindings ──────────────────────
-        "queen" => TokenKind::Const,   // queen = fixed/immutable
-        "tom" => TokenKind::Variable,  // tom = mutable binding
-        "kitten" => TokenKind::Number, // kitten = small literal
+        "queen" => TokenKind::Const,    // queen = fixed/immutable
+        "tom" => TokenKind::Variable,   // tom = mutable binding
+        "kitten" => TokenKind::Integer, // kitten = small literal
         // "meow" => TokenKind::String,   // meow = vocalization = string
         "purr" => TokenKind::True,  // purr = contentment = true
         "hiss" => TokenKind::False, // hiss = displeasure = false
@@ -124,7 +130,7 @@ pub fn lookup_ident(ident: &str) -> TokenKind {
         // "nine_lives" => TokenKind::Try,   // nine lives = fault tolerance
         // "territory" => TokenKind::Public, // marked territory = public
         // "den" => TokenKind::Private,      // hidden den = private
-        _ => TokenKind::Ident,
+        _ => TokenKind::Identifier,
     }
 }
 
